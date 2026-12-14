@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["NP4R722FGB.com.edjmacedo.wordsplayground"],
+        "components": [{ "/": "/join*", "comment": "Group Word Wheel invites (docs/group-wheel.md)" }]
+      }
+    ]
+  }
+}

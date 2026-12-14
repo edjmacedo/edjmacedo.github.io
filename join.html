@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Join my Word Wheel group · Word Playground</title>
+    <meta name="description" content="Find the words of the day’s wheel together, live, with up to 6 friends." />
+    <!-- Made by store/tools/join-pages.mjs: change it there. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Word Playground" />
+    <meta property="og:title" content="Join my Word Wheel group" />
+    <meta property="og:description" content="Find the words of the day’s wheel together, live, with up to 6 friends." />
+    <meta property="og:url" content="https://wordplayground.app/join" />
+    <meta property="og:image" content="https://wordplayground.app/share-join-en.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Word Wheel together" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .join { text-align: center; }
+      .code { font-size: 44px; font-weight: 800; letter-spacing: 8px; margin: 8px 0 20px; }
+      .button { display: block; margin: 12px auto; max-width: 320px; padding: 16px; border-radius: 16px;
+        background: #1b1d21; color: #fff; font-weight: 700; text-decoration: none; border: 0; font-size: 17px; cursor: pointer; width: 100%; }
+      .button.light { background: #f3f4f7; color: #1b1d21; }
+      .stores { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <main class="join">
+      <div class="hero" style="justify-content: center">
+        <img src="icon.png" alt="" />
+        <div><h1>Join my Word Wheel group</h1></div>
+      </div>
+      <p class="muted">Find the words of the day’s wheel together, live, with up to 6 friends.</p>
+      <p class="muted">Group code</p>
+      <div class="code" id="code">······</div>
+      <a class="button" id="open" href="wordplayground://word-wheel">Open in Word Playground</a>
+      <h2>Don’t have the app yet?</h2>
+      <p class="muted">Get it, then open Word Wheel › Group: it finds this invite and joins you in.</p>
+      <div class="stores">
+        <a class="store-link" data-store href="https://apps.apple.com/app/id6837317885">App Store</a>
+        <a class="store-link" data-store href="https://play.google.com/store/apps/details?id=com.edjmacedo.wordsplayground">Google Play</a>
+      </div>
+      <button class="button light" id="copy" type="button">Copy invite</button>
+    </main>
+    <script>
+      // The code from the link (?c=CODE): shown, in the app's link, and copied as the invite before
+      // going to a store, so the newly installed app can offer it.
+      const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      if (code) {
+        document.getElementById('code').textContent = code;
+        document.getElementById('open').href = 'wordplayground://word-wheel?join=' + code;
+      }
+      const invite = location.href;
+      const copy = () => navigator.clipboard && navigator.clipboard.writeText(invite).catch(() => {});
+      document.getElementById('copy').addEventListener('click', (event) => {
+        copy();
+        event.target.textContent = "Invite copied";
+      });
+      document.querySelectorAll('[data-store]').forEach((link) => link.addEventListener('click', copy));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Komm in meine Buchstabenrad-Gruppe · Word Playground</title>
+    <meta name="description" content="Findet die Wörter des Tagesrads gemeinsam, live, mit bis zu 6 Freunden." />
+    <!-- Made by store/tools/join-pages.mjs: change it there. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Word Playground" />
+    <meta property="og:title" content="Komm in meine Buchstabenrad-Gruppe" />
+    <meta property="og:description" content="Findet die Wörter des Tagesrads gemeinsam, live, mit bis zu 6 Freunden." />
+    <meta property="og:url" content="https://wordplayground.app/join-de" />
+    <meta property="og:image" content="https://wordplayground.app/share-join-de.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Buchstabenrad mit Freunden" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .join { text-align: center; }
+      .code { font-size: 44px; font-weight: 800; letter-spacing: 8px; margin: 8px 0 20px; }
+      .button { display: block; margin: 12px auto; max-width: 320px; padding: 16px; border-radius: 16px;
+        background: #1b1d21; color: #fff; font-weight: 700; text-decoration: none; border: 0; font-size: 17px; cursor: pointer; width: 100%; }
+      .button.light { background: #f3f4f7; color: #1b1d21; }
+      .stores { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <main class="join">
+      <div class="hero" style="justify-content: center">
+        <img src="icon.png" alt="" />
+        <div><h1>Komm in meine Buchstabenrad-Gruppe</h1></div>
+      </div>
+      <p class="muted">Findet die Wörter des Tagesrads gemeinsam, live, mit bis zu 6 Freunden.</p>
+      <p class="muted">Gruppencode</p>
+      <div class="code" id="code">······</div>
+      <a class="button" id="open" href="wordplayground://word-wheel">In Word Playground öffnen</a>
+      <h2>Du hast die App noch nicht?</h2>
+      <p class="muted">Lade sie und öffne Buchstabenrad › Gruppe: sie findet diese Einladung und nimmt dich mit.</p>
+      <div class="stores">
+        <a class="store-link" data-store href="https://apps.apple.com/app/id6837317885">App Store</a>
+        <a class="store-link" data-store href="https://play.google.com/store/apps/details?id=com.edjmacedo.wordsplayground">Google Play</a>
+      </div>
+      <button class="button light" id="copy" type="button">Einladung kopieren</button>
+    </main>
+    <script>
+      // The code from the link (?c=CODE): shown, in the app's link, and copied as the invite before
+      // going to a store, so the newly installed app can offer it.
+      const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      if (code) {
+        document.getElementById('code').textContent = code;
+        document.getElementById('open').href = 'wordplayground://word-wheel?join=' + code;
+      }
+      const invite = location.href;
+      const copy = () => navigator.clipboard && navigator.clipboard.writeText(invite).catch(() => {});
+      document.getElementById('copy').addEventListener('click', (event) => {
+        copy();
+        event.target.textContent = "Einladung kopiert";
+      });
+      document.querySelectorAll('[data-store]').forEach((link) => link.addEventListener('click', copy));
+    </script>
+  </body>
+</html>
